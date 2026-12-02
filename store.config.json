@@ -1,0 +1,15 @@
+{
+  "offerId": "templates-app-mindeased",
+  "version": "1.0.0",
+  "free": {
+    "filenames": [
+      "mindeased-1.0.0.apk"
+    ]
+  },
+  "gated": [
+    {
+      "sku": "templates-app-mindeased-source-usd",
+      "filename": "mindeased-1.0.0-source.zip"
+    }
+  ]
+}

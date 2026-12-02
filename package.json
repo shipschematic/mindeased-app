@@ -10,7 +10,9 @@
     "build:web": "expo export --platform web",
     "deploy:web": "expo export --platform web && firebase deploy --only hosting",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "artifacts": "node scripts/build-store-artifacts.mjs",
+    "store:sync": "node scripts/sync-store.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
