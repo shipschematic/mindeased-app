@@ -9,11 +9,14 @@ export function verifyChecksums(versionDir) {
   const expected = new Map();
 
   if (!existsSync(sumsPath)) {
-    return { expected, errors: ["missing SHA256SUMS; rebuild the artifact set"] };
+    return {
+      expected,
+      errors: ["missing SHA256SUMS; rebuild the artifact set"],
+    };
   }
 
   for (const line of readFileSync(sumsPath, "utf8").trim().split(/\r?\n/)) {
-    const match = line.match(/^([a-f0-9]{64})  (.+)$/);
+    const match = line.match(/^([a-f0-9]{64}) {2}(.+)$/);
     if (!match) {
       errors.push(`malformed SHA256SUMS line: ${line}`);
       continue;
@@ -22,7 +25,10 @@ export function verifyChecksums(versionDir) {
   }
 
   const payload = walkFiles(versionDir)
-    .filter((file) => !["SHA256SUMS", "artifact.json"].includes(relPath(versionDir, file)))
+    .filter(
+      (file) =>
+        !["SHA256SUMS", "artifact.json"].includes(relPath(versionDir, file))
+    )
     .map((file) => relPath(versionDir, file));
 
   for (const path of payload) {
@@ -31,7 +37,8 @@ export function verifyChecksums(versionDir) {
   for (const [path, hash] of expected) {
     const file = join(versionDir, path);
     if (!existsSync(file)) errors.push(`SHA256SUMS lists missing ${path}`);
-    else if (sha256(file) !== hash) errors.push(`checksum mismatch for ${path}`);
+    else if (sha256(file) !== hash)
+      errors.push(`checksum mismatch for ${path}`);
   }
 
   return { expected, errors };
