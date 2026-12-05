@@ -42,7 +42,7 @@
     "zustand": "^4.5.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.20.0",
+    "@babel/core": "^7.29.17",
     "@expo/metro-runtime": "^6.1.2",
     "@types/cookie": "^0.6.0",
     "@types/node": "^25.9.9",
